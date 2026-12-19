@@ -61,7 +61,7 @@ body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:50;
 
 .hills{position:absolute;left:0;right:0;bottom:0;width:100%;height:46%;z-index:-1}
 .hills path{transition:transform .2s linear}
-#seeds{position:absolute;inset:0;z-index:1;pointer-events:none}
+#seeds{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1;pointer-events:none}
 .grass{position:absolute;left:0;right:0;bottom:-2px;height:150px;z-index:2;pointer-events:none}
 .grass path{transform-box:fill-box;transform-origin:50% 100%;animation:sway var(--d,4s) ease-in-out var(--dl,0s) infinite alternate}
 @keyframes sway{from{transform:rotate(calc(var(--a,4deg) * -1))}to{transform:rotate(var(--a,4deg))}}
