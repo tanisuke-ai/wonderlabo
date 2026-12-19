@@ -155,6 +155,35 @@ footer .back{display:inline-flex;align-items:center;gap:10px;margin-bottom:28px;
 footer p+p{margin-top:12px}
 footer .copy{margin-top:28px;font-family:var(--latin);font-style:italic;font-size:14px;letter-spacing:.14em;opacity:.7}
 
+
+/* NEW / video tags */
+.newtag{display:inline-block;font-family:var(--latin);font-style:italic;font-weight:500;font-size:12px;letter-spacing:.12em;color:#fff;background:var(--ochre);border-radius:999px;padding:1px 10px;line-height:1.7}
+.card .newtag{position:absolute;top:22px;right:24px;z-index:2}
+.card.is-new{box-shadow:0 0 0 1.5px rgba(201,154,82,.55),0 10px 30px -18px rgba(38,49,42,.35)}
+.vtag{margin:12px 6px -4px;font-size:11px;letter-spacing:.08em;color:var(--ochre);font-weight:500}
+.latest{max-width:640px;margin:-4px auto 8px;padding:0 22px}
+.latest a{display:flex;align-items:center;gap:10px;text-decoration:none;font-size:13px;color:var(--ink);padding:12px 16px;border-radius:16px;background:rgba(201,154,82,.1);border:1px solid rgba(201,154,82,.3)}
+.latest a i{margin-left:auto;font-style:normal;color:var(--ochre)}
+.store{margin-top:30px;text-align:center}
+.store small{display:block;margin-top:8px;font-size:10.5px;color:var(--mute);letter-spacing:.08em}
+/* travel courses */
+.courses{display:grid;gap:22px}
+.course{background:#fbf8f1;border-radius:22px;padding:26px 24px 22px;box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 10px 30px -18px rgba(38,49,42,.35)}
+.c-head{display:flex;align-items:baseline;gap:14px;margin-bottom:6px}
+.c-no{font-family:var(--latin);font-style:italic;font-size:20px;color:var(--moss)}
+.course .place{font-size:11.5px;letter-spacing:.14em;color:var(--mute);font-weight:500}
+.course h3{font-family:var(--mincho);font-weight:600;font-size:19px;line-height:1.6;letter-spacing:.06em;margin-bottom:10px}
+.story{color:var(--ink2);font-size:13.5px;line-height:2}
+.tip{margin-top:10px;font-size:12px;color:var(--mute)}
+.stays{list-style:none;margin-top:18px;border-top:1px solid var(--line)}
+.stays li{border-bottom:1px solid var(--line)}
+.stay{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 4px;text-decoration:none;font-size:13.5px;color:var(--forest);font-weight:500}
+a.stay::after{content:"→";transition:transform .35s}
+a.stay:hover::after{transform:translateX(4px)}
+.stay.plain a{color:var(--forest)}
+.stay.plain::after{content:"→"}
+.c-pr{display:block;margin-top:10px;font-size:10.5px;color:var(--mute);letter-spacing:.08em}
+
 /* reveal */
 .rv{opacity:0;transform:translateY(26px);transition:opacity 1.1s cubic-bezier(.2,.7,.2,1),transform 1.1s cubic-bezier(.2,.7,.2,1)}
 .rv.in{opacity:1;transform:none}
@@ -227,6 +256,7 @@ footer .copy{margin-top:28px;font-family:var(--latin);font-style:italic;font-siz
   </div>
 
   <nav class="nav" aria-label="カテゴリ"><ul id="navlist"></ul></nav>
+  <div class="latest rv" id="latest"></div>
 
   <div class="wrap" id="sections"></div>
 
@@ -247,32 +277,29 @@ footer .copy{margin-top:28px;font-family:var(--latin);font-style:italic;font-siz
 /* =====================================================================
    編集エリア
    ・rakuten：楽天アフィリエイトの「リンク作成」で作ったHTMLを、1文字も変えずに ` ` の中へ。
-   ・travel ：楽天アフィリエイト「URLからリンクを作成」→「リンクのみ」で作ったURL。
+   ・url    ：楽天アフィリエイト「URLからリンクを作成」→「リンクのみ」で作ったURL。
    ・画像は楽天のリンク作成で出てくるもの以外は載せない（規約）。
+   ・新しい動画のアイテムは、合うコーナーの先頭に入れて isNew:true と video を付ける。
+     次の動画のときは、前の動画のアイテムの isNew を消す（video は残してOK）。
    ===================================================================== */
+const LATEST = { video:"トトロホテルとラピュタホテル", jump:"#goods" };
+
 const SECTIONS = [
-  { id:"douga", nav:"今回の動画", title:"今回の動画のおみやげ", sub:"トトロホテル と ラピュタホテル",
-    lead:"泊まり比べの動画で、コメントが多かった声から選びました。",
+  { id:"goods", nav:"グッズ", title:"そばに置きたいグッズ", sub:"ぬいぐるみ・雑貨・おくりもの",
+    lead:"公式のものや、つくりのいいものだけを選んでいます。自分へのごほうびにも、贈りものにも。",
     items:[
-      { name:"トトロのダイカットクッション（丸眞）",
-        why:'いちばん多かった声 <span class="q">「トトロのベッドで寝たい」</span> に、おうちで近づける大きめの低反発クッション。約36×43cm。',
+      { isNew:true, video:"トトロホテルとラピュタホテル", name:"トトロのダイカットクッション（丸眞）",
+        why:'動画でいちばん多かった声 <span class="q">「トトロのベッドで寝たい」</span> に、おうちで近づける大きめの低反発クッション。約36×43cm。',
         rakuten:`<a href="https://hb.afl.rakuten.co.jp/ichiba/5b2a330a.fd6a4d62.5b2a330b.aa3d612f/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fashop03%2F24053333%2F&link_type=pict&ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJwaWN0Iiwic2l6ZSI6IjMwMHgzMDAiLCJuYW0iOjEsIm5hbXAiOiJyaWdodCIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MCwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjEsInByb2QiOjAsImFtcCI6ZmFsc2V9" target="_blank" rel="nofollow sponsored noopener" style="word-wrap:break-word;"><img src="https://hbb.afl.rakuten.co.jp/hgb/5b2a330a.fd6a4d62.5b2a330b.aa3d612f/?me_id=1424520&item_id=10001938&pc=https%3A%2F%2Fthumbnail.image.rakuten.co.jp%2F%400_mall%2Fashop03%2Fcabinet%2F33%2F24053333_1.jpg%3F_ex%3D300x300&s=300x300&t=pict" border="0" style="margin:2px" alt="" title=""></a>` },
-      { name:"ネコバス ぬいぐるみ M",
+      { isNew:true, video:"トトロホテルとラピュタホテル", name:"ネコバス ぬいぐるみ M（サン・アロー）",
         why:'エントランスのお出迎えに <span class="q">「ネコバス乗りたい」</span> の声がたくさん。ふかふかのMサイズ。',
         rakuten:`<a href="https://hb.afl.rakuten.co.jp/ichiba/5b2a3b99.ef8b4db0.5b2a3b9a.f7da4ecb/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Futu-wa%2Fk-6429%2F&link_type=pict&ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJwaWN0Iiwic2l6ZSI6IjMwMHgzMDAiLCJuYW0iOjEsIm5hbXAiOiJyaWdodCIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MCwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjEsInByb2QiOjAsImFtcCI6ZmFsc2V9" target="_blank" rel="nofollow sponsored noopener" style="word-wrap:break-word;"><img src="https://hbb.afl.rakuten.co.jp/hgb/5b2a3b99.ef8b4db0.5b2a3b9a.f7da4ecb/?me_id=1211571&item_id=10006372&pc=https%3A%2F%2Fthumbnail.image.rakuten.co.jp%2F%400_mall%2Futu-wa%2Fcabinet%2Fghibli%2Fk6429-1.jpg%3F_ex%3D300x300&s=300x300&t=pict" border="0" style="margin:2px" alt="" title=""></a>` },
-      { name:"ころころどんぐりホルダー",
+      { isNew:true, video:"トトロホテルとラピュタホテル", name:"ころころどんぐりホルダー",
         why:"サツキの受付で渡された、どんぐりの鍵のように。中トトロと小トトロ入り。",
         rakuten:`<a href="https://hb.afl.rakuten.co.jp/ichiba/5b2a3360.1746391e.5b2a3361.393c9fc5/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fdonguri%2F1513358%2F&link_type=pict&ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJwaWN0Iiwic2l6ZSI6IjMwMHgzMDAiLCJuYW0iOjEsIm5hbXAiOiJyaWdodCIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MCwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjEsInByb2QiOjAsImFtcCI6ZmFsc2V9" target="_blank" rel="nofollow sponsored noopener" style="word-wrap:break-word;"><img src="https://hbb.afl.rakuten.co.jp/hgb/5b2a3360.1746391e.5b2a3361.393c9fc5/?me_id=1198708&item_id=10001642&pc=https%3A%2F%2Fthumbnail.image.rakuten.co.jp%2F%400_mall%2Fdonguri%2Fcabinet%2Ftotoro2%2Ftotoro3%2Ftotoro6%2F231-000595-000.jpg%3F_ex%3D300x300&s=300x300&t=pict" border="0" style="margin:2px" alt="" title=""></a>` },
-      { name:"光る飛行石「光のみちびき」",
+      { isNew:true, video:"トトロホテルとラピュタホテル", name:"光る飛行石「光のみちびき」",
         why:"ムスカの受付で渡された、あの石。「バルス」の声に反応して光ります。",
         rakuten:`<a href="https://hb.afl.rakuten.co.jp/ichiba/5b2a3360.1746391e.5b2a3361.393c9fc5/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fdonguri%2F10005030%2F&link_type=pict&ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJwaWN0Iiwic2l6ZSI6IjMwMHgzMDAiLCJuYW0iOjEsIm5hbXAiOiJyaWdodCIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MCwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjEsInByb2QiOjAsImFtcCI6ZmFsc2V9" target="_blank" rel="nofollow sponsored noopener" style="word-wrap:break-word;"><img src="https://hbb.afl.rakuten.co.jp/hgb/5b2a3360.1746391e.5b2a3361.393c9fc5/?me_id=1198708&item_id=10005030&pc=https%3A%2F%2Fthumbnail.image.rakuten.co.jp%2F%400_mall%2Fdonguri%2Fcabinet%2Flaputa%2F231-000614-000.jpg%3F_ex%3D300x300&s=300x300&t=pict" border="0" style="margin:2px" alt="" title=""></a>` },
-      { name:"燕三条の鉄の目玉焼きフライパン 16cm",
-        why:"ラピュタホテルの朝ごはん。卵ひとつにちょうどいい、日本製の鉄のフライパン。",
-        rakuten:`<a href="https://hb.afl.rakuten.co.jp/ichiba/56f18349.a1ff6d7b.56f1834d.fe619658/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fstore-marufuku%2Fadah-a76268%2F&link_type=pict&ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJwaWN0Iiwic2l6ZSI6IjMwMHgzMDAiLCJuYW0iOjEsIm5hbXAiOiJyaWdodCIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MCwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjEsInByb2QiOjAsImFtcCI6ZmFsc2V9" target="_blank" rel="nofollow sponsored noopener" style="word-wrap:break-word;"><img src="https://hbb.afl.rakuten.co.jp/hgb/56f18349.a1ff6d7b.56f1834d.fe619658/?me_id=1374632&item_id=10016656&pc=https%3A%2F%2Fthumbnail.image.rakuten.co.jp%2F%400_mall%2Fstore-marufuku%2Fcabinet%2Fshohin%2Ftanaka34%2Fadah-a76268_1.jpg%3F_ex%3D300x300&s=300x300&t=pict" border="0" style="margin:2px" alt="" title=""></a>` },
-    ]},
-  { id:"goods", nav:"グッズ", title:"そばに置きたいグッズ", sub:"ぬいぐるみ・雑貨・おくりもの",
-    lead:"自分へのごほうびにも、ジブリ好きな人への贈りものにも。",
-    items:[
       { name:"大トトロ ぬいぐるみ M（サン・アロー）", why:"まずはここから。手ざわりのいい公式のぬいぐるみ。", rakuten:`<a href="https://hb.afl.rakuten.co.jp/ichiba/5b2a306e.cad47867.5b2a306f.57c596f1/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fgrengren%2F1000651611%2F&link_type=pict&ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJwaWN0Iiwic2l6ZSI6IjMwMHgzMDAiLCJuYW0iOjEsIm5hbXAiOiJyaWdodCIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MCwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjEsInByb2QiOjAsImFtcCI6ZmFsc2V9" target="_blank" rel="nofollow sponsored noopener" style="word-wrap:break-word;"><img src="https://hbb.afl.rakuten.co.jp/hgb/5b2a306e.cad47867.5b2a306f.57c596f1/?me_id=1256875&item_id=10004370&pc=https%3A%2F%2Fthumbnail.image.rakuten.co.jp%2F%400_gold%2Fgrengren%2Fimg%2Fthumbnail%2F1000651611.jpg%3F_ex%3D300x300&s=300x300&t=pict" border="0" style="margin:2px" alt="" title=""></a>` },
       { name:"黒猫ジジ ぬいぐるみ M（サン・アロー）", why:"おすわりした姿がかわいい、キキのいちばんの相棒。", rakuten:`<a href="https://hb.afl.rakuten.co.jp/ichiba/5b2a306e.cad47867.5b2a306f.57c596f1/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fgrengren%2F20221017-09296%2F&link_type=pict&ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJwaWN0Iiwic2l6ZSI6IjMwMHgzMDAiLCJuYW0iOjEsIm5hbXAiOiJyaWdodCIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MCwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjEsInByb2QiOjAsImFtcCI6ZmFsc2V9" target="_blank" rel="nofollow sponsored noopener" style="word-wrap:break-word;"><img src="https://hbb.afl.rakuten.co.jp/hgb/5b2a306e.cad47867.5b2a306f.57c596f1/?me_id=1256875&item_id=10026444&pc=https%3A%2F%2Fthumbnail.image.rakuten.co.jp%2F%400_gold%2Fgrengren%2Fimg%2Fthumbnail%2F20221017-09296.jpg%3F_ex%3D300x300&s=300x300&t=pict" border="0" style="margin:2px" alt="" title=""></a>` },
       { name:"信楽焼のカオナシ", why:"土のあたたかい風合いの焼きもの。玄関や棚に、そっと。", rakuten:`<a href="https://hb.afl.rakuten.co.jp/ichiba/5b2a3360.1746391e.5b2a3361.393c9fc5/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fdonguri%2F10006361%2F&link_type=pict&ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJwaWN0Iiwic2l6ZSI6IjMwMHgzMDAiLCJuYW0iOjEsIm5hbXAiOiJyaWdodCIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MCwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjEsInByb2QiOjAsImFtcCI6ZmFsc2V9" target="_blank" rel="nofollow sponsored noopener" style="word-wrap:break-word;"><img src="https://hbb.afl.rakuten.co.jp/hgb/5b2a3360.1746391e.5b2a3361.393c9fc5/?me_id=1198708&item_id=10006361&pc=https%3A%2F%2Fthumbnail.image.rakuten.co.jp%2F%400_mall%2Fdonguri%2Fcabinet%2Fchihiro%2F100-001885-000.jpg%3F_ex%3D300x300&s=300x300&t=pict" border="0" style="margin:2px" alt="" title=""></a>` },
@@ -282,21 +309,60 @@ const SECTIONS = [
   { id:"meshi", nav:"ジブリ飯", title:"ジブリ飯をつくる", sub:"レシピ本・台所道具",
     lead:"番外編の「園内ジブリ飯ランキング」で人気だった料理を、おうちで。",
     items:[
+      { isNew:true, video:"トトロホテルとラピュタホテル", name:"燕三条の鉄の目玉焼きフライパン 16cm",
+        why:"ラピュタホテルの朝ごはん。卵ひとつにちょうどいい、日本製の鉄のフライパン。",
+        rakuten:`<a href="https://hb.afl.rakuten.co.jp/ichiba/56f18349.a1ff6d7b.56f1834d.fe619658/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fstore-marufuku%2Fadah-a76268%2F&link_type=pict&ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJwaWN0Iiwic2l6ZSI6IjMwMHgzMDAiLCJuYW0iOjEsIm5hbXAiOiJyaWdodCIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MCwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjEsInByb2QiOjAsImFtcCI6ZmFsc2V9" target="_blank" rel="nofollow sponsored noopener" style="word-wrap:break-word;"><img src="https://hbb.afl.rakuten.co.jp/hgb/56f18349.a1ff6d7b.56f1834d.fe619658/?me_id=1374632&item_id=10016656&pc=https%3A%2F%2Fthumbnail.image.rakuten.co.jp%2F%400_mall%2Fstore-marufuku%2Fcabinet%2Fshohin%2Ftanaka34%2Fadah-a76268_1.jpg%3F_ex%3D300x300&s=300x300&t=pict" border="0" style="margin:2px" alt="" title=""></a>` },
       { name:"ジブリの食卓 天空の城ラピュタ", why:"スタジオジブリ監修のレシピ絵本。ラピュタパンもつくれます。", rakuten:`<a href="https://hb.afl.rakuten.co.jp/ichiba/5a7600c1.7e113146.5a7600c2.af773162/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbook%2F17570356%2F&link_type=pict&ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJwaWN0Iiwic2l6ZSI6IjMwMHgzMDAiLCJuYW0iOjEsIm5hbXAiOiJyaWdodCIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MCwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjEsInByb2QiOjAsImFtcCI6ZmFsc2V9" target="_blank" rel="nofollow sponsored noopener" style="word-wrap:break-word;"><img src="https://hbb.afl.rakuten.co.jp/hgb/5a7600c1.7e113146.5a7600c2.af773162/?me_id=1213310&item_id=21014475&pc=https%3A%2F%2Fthumbnail.image.rakuten.co.jp%2F%400_mall%2Fbook%2Fcabinet%2F2269%2F9784074552269_1_2.jpg%3F_ex%3D300x300&s=300x300&t=pict" border="0" style="margin:2px" alt="" title=""></a>` },
       { name:"LODGE スキレット 8インチ", why:"1位のベーコンエッグは、厚い鉄のフライパンでじっくり。", rakuten:`<a href="https://hb.afl.rakuten.co.jp/ichiba/5b2a3eea.505cdc28.5b2a3eeb.ca82f3b0/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fnaturum%2F500239%2F&link_type=pict&ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJwaWN0Iiwic2l6ZSI6IjMwMHgzMDAiLCJuYW0iOjEsIm5hbXAiOiJyaWdodCIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MCwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjEsInByb2QiOjAsImFtcCI6ZmFsc2V9" target="_blank" rel="nofollow sponsored noopener" style="word-wrap:break-word;"><img src="https://hbb.afl.rakuten.co.jp/hgb/5b2a3eea.505cdc28.5b2a3eeb.ca82f3b0/?me_id=1196403&item_id=14501866&pc=https%3A%2F%2Fthumbnail.image.rakuten.co.jp%2F%400_mall%2Fnaturum%2Fcabinet%2Fgoods%2F005002%2F39_1.jpg%3F_ex%3D300x300&s=300x300&t=pict" border="0" style="margin:2px" alt="" title=""></a>` },
       { name:"ARABIA エミリア パイディッシュ 28cm", why:"フィンランドの器で「ニシンのパイ」ごっこを。", rakuten:`<a href="https://hb.afl.rakuten.co.jp/ichiba/5b2a3f7e.e62d267a.5b2a3f7f.b243f440/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fstylifemen%2Fpy8269%2F&link_type=pict&ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJwaWN0Iiwic2l6ZSI6IjMwMHgzMDAiLCJuYW0iOjEsIm5hbXAiOiJyaWdodCIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MCwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjEsInByb2QiOjAsImFtcCI6ZmFsc2V9" target="_blank" rel="nofollow sponsored noopener" style="word-wrap:break-word;"><img src="https://hbb.afl.rakuten.co.jp/hgb/5b2a3f7e.e62d267a.5b2a3f7f.b243f440/?me_id=1301145&item_id=11111728&pc=https%3A%2F%2Fthumbnail.image.rakuten.co.jp%2F%400_mall%2Fstylifemen%2Fcabinet%2Fitem%2F269%2Fpy8269-01_1.jpg%3F_ex%3D300x300&s=300x300&t=pict" border="0" style="margin:2px" alt="" title=""></a>` },
     ]},
-  { id:"tabi", nav:"行ける場所", title:"本当に行ける場所", sub:"近くに泊まって、ゆっくり回る", type:"trips",
-    note:"ジブリパーク・ジブリ美術館のチケットは、公式サイトでの日時指定の事前予約制です。チケットを取ってから宿を探すのがおすすめです。",
+  { id:"dvd", nav:"DVD", title:"いつでも、あの映画を", sub:"ブルーレイ・DVD",
+    lead:"ジブリの映画は、日本の動画配信サービスでは見られません。手元に置いておけば、見たい日にいつでも。",
+    store:{ url:"https://a.r10.to/hgSoqC", label:"楽天ブックスでジブリ作品をぜんぶ見る" },
     items:[
-      { place:"愛知・長久手／瀬戸", name:"ジブリパークの近くの宿", why:"開園から閉園までゆっくり回るなら、前の日から泊まると安心。",
-        travel:`https://hb.afl.rakuten.co.jp/hgc/5b2a4341.b31e6666.5b2a4342.ae425ca7/?pc=https%3A%2F%2Fkw.travel.rakuten.co.jp%2Fkeyword%2FSearch.do%3Ff_query%3D%2583W%2583u%2583%258A%2583p%2581%255B%2583N&link_type=hybrid_url&ut=eyJwYWdlIjoidXJsIiwidHlwZSI6Imh5YnJpZF91cmwiLCJjb2wiOjF9` },
-      { place:"東京・三鷹／吉祥寺", name:"三鷹の森ジブリ美術館の近くの宿", why:"井の頭公園の散歩とあわせて、一日かけて。",
-        travel:`https://hb.afl.rakuten.co.jp/hgc/5b2a4341.b31e6666.5b2a4342.ae425ca7/?pc=https%3A%2F%2Fkw.travel.rakuten.co.jp%2Fkeyword%2FSearch.do%3Ff_query%3D%2583W%2583u%2583%258A%2594%25FC%258Fp%258A%25D9&link_type=hybrid_url&ut=eyJwYWdlIjoidXJsIiwidHlwZSI6Imh5YnJpZF91cmwiLCJjb2wiOjF9` },
-      { place:"鹿児島・屋久島", name:"屋久島の宿", why:"苔むした森を歩くなら、島に2泊以上がおすすめ。",
-        travel:`https://hb.afl.rakuten.co.jp/hgc/5b2a4341.b31e6666.5b2a4342.ae425ca7/?pc=https%3A%2F%2Fkw.travel.rakuten.co.jp%2Fkeyword%2FSearch.do%3Ff_query%3D%2589%25AE%258Bv%2593%2587&link_type=hybrid_url&ut=eyJwYWdlIjoidXJsIiwidHlwZSI6Imh5YnJpZF91cmwiLCJjb2wiOjF9` },
-      { place:"愛媛・松山", name:"道後温泉の老舗宿「ふなや」", why:"湯屋の雰囲気が好きな人に。江戸時代から続く道後温泉の宿。",
-        rakuten:`<a href="https://hb.afl.rakuten.co.jp/hgc/5b2a4341.b31e6666.5b2a4342.ae425ca7/?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F11332%2F11332.html&link_type=text&ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJ0ZXh0Iiwic2l6ZSI6IjEwMHgxMDAiLCJuYW0iOjEsIm5hbXAiOiJyaWdodCIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MCwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjEsInByb2QiOjAsImFtcCI6ZmFsc2V9" target="_blank" rel="nofollow sponsored noopener" style="word-wrap:break-word;">道後温泉　ふなや</a>` },
+      { name:"宮崎駿監督作品集（ブルーレイ）", why:"宮崎駿監督の長編12作品が、ひと箱に。ぜんぶそろえたい人に。", rakuten:`<a href="https://hb.afl.rakuten.co.jp/ichiba/5a7600c1.7e113146.5a7600c2.af773162/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbook%2F17866868%2F&link_type=pict&ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJwaWN0Iiwic2l6ZSI6IjMwMHgzMDAiLCJuYW0iOjEsIm5hbXAiOiJyaWdodCIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MCwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjEsInByb2QiOjAsImFtcCI6ZmFsc2V9" target="_blank" rel="nofollow sponsored noopener" style="word-wrap:break-word;"><img src="https://hbb.afl.rakuten.co.jp/hgb/5a7600c1.7e113146.5a7600c2.af773162/?me_id=1213310&item_id=21269097&pc=https%3A%2F%2Fthumbnail.image.rakuten.co.jp%2F%400_mall%2Fbook%2Fcabinet%2F4902%2F4959241784902.jpg%3F_ex%3D300x300&s=300x300&t=pict" border="0" style="margin:2px" alt="" title=""></a>` },
+      { name:"となりのトトロ（ブルーレイ）", why:"家族で何度でも。小さい子のはじめてのジブリにも。", rakuten:`<a href="https://hb.afl.rakuten.co.jp/ichiba/5a7600c1.7e113146.5a7600c2.af773162/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbook%2F11667553%2F&link_type=pict&ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJwaWN0Iiwic2l6ZSI6IjMwMHgzMDAiLCJuYW0iOjEsIm5hbXAiOiJyaWdodCIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MCwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjEsInByb2QiOjAsImFtcCI6ZmFsc2V9" target="_blank" rel="nofollow sponsored noopener" style="word-wrap:break-word;"><img src="https://hbb.afl.rakuten.co.jp/hgb/5a7600c1.7e113146.5a7600c2.af773162/?me_id=1213310&item_id=15857550&pc=https%3A%2F%2Fthumbnail.image.rakuten.co.jp%2F%400_mall%2Fbook%2Fcabinet%2F3551%2F4959241713551.jpg%3F_ex%3D300x300&s=300x300&t=pict" border="0" style="margin:2px" alt="" title=""></a>` },
+      { name:"千と千尋の神隠し（ブルーレイ）", why:"見るたびに、湯屋のすみずみに新しい発見があります。", rakuten:`<a href="https://hb.afl.rakuten.co.jp/ichiba/5a7600c1.7e113146.5a7600c2.af773162/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbook%2F12710004%2F&link_type=pict&ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJwaWN0Iiwic2l6ZSI6IjMwMHgzMDAiLCJuYW0iOjEsIm5hbXAiOiJyaWdodCIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MCwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjEsInByb2QiOjAsImFtcCI6ZmFsc2V9" target="_blank" rel="nofollow sponsored noopener" style="word-wrap:break-word;"><img src="https://hbb.afl.rakuten.co.jp/hgb/5a7600c1.7e113146.5a7600c2.af773162/?me_id=1213310&item_id=16886031&pc=https%3A%2F%2Fthumbnail.image.rakuten.co.jp%2F%400_mall%2Fbook%2Fcabinet%2F2949%2F4959241752949.jpg%3F_ex%3D300x300&s=300x300&t=pict" border="0" style="margin:2px" alt="" title=""></a>` },
+      { name:"天空の城ラピュタ（ブルーレイ）", why:"金曜の夜を待たなくても、好きな日に「バルス」を。", rakuten:`<a href="https://hb.afl.rakuten.co.jp/ichiba/5a7600c1.7e113146.5a7600c2.af773162/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbook%2F6727455%2F&link_type=pict&ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJwaWN0Iiwic2l6ZSI6IjMwMHgzMDAiLCJuYW0iOjEsIm5hbXAiOiJyaWdodCIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MCwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjEsInByb2QiOjAsImFtcCI6ZmFsc2V9" target="_blank" rel="nofollow sponsored noopener" style="word-wrap:break-word;"><img src="https://hbb.afl.rakuten.co.jp/hgb/5a7600c1.7e113146.5a7600c2.af773162/?me_id=1213310&item_id=13921278&pc=https%3A%2F%2Fthumbnail.image.rakuten.co.jp%2F%400_mall%2Fbook%2Fcabinet%2F1892%2F4959241711892.jpg%3F_ex%3D300x300&s=300x300&t=pict" border="0" style="margin:2px" alt="" title=""></a>` },
+      { name:"魔女の宅急便（ブルーレイ）", why:"ひとり立ちの季節に、そっと背中を押してくれる一本。", rakuten:`<a href="https://hb.afl.rakuten.co.jp/ichiba/5a7600c1.7e113146.5a7600c2.af773162/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbook%2F11869281%2F&link_type=pict&ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJwaWN0Iiwic2l6ZSI6IjMwMHgzMDAiLCJuYW0iOjEsIm5hbXAiOiJyaWdodCIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MCwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjEsInByb2QiOjAsImFtcCI6ZmFsc2V9" target="_blank" rel="nofollow sponsored noopener" style="word-wrap:break-word;"><img src="https://hbb.afl.rakuten.co.jp/hgb/5a7600c1.7e113146.5a7600c2.af773162/?me_id=1213310&item_id=15995676&pc=https%3A%2F%2Fthumbnail.image.rakuten.co.jp%2F%400_mall%2Fbook%2Fcabinet%2F3988%2F4959241713988.jpg%3F_ex%3D300x300&s=300x300&t=pict" border="0" style="margin:2px" alt="" title=""></a>` },
+      { name:"もののけ姫（ブルーレイ）", why:"屋久島の森を歩く前に、もう一度見ておきたい。", rakuten:`<a href="https://hb.afl.rakuten.co.jp/ichiba/5a7600c1.7e113146.5a7600c2.af773162/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbook%2F12444154%2F&link_type=pict&ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJwaWN0Iiwic2l6ZSI6IjMwMHgzMDAiLCJuYW0iOjEsIm5hbXAiOiJyaWdodCIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MCwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjEsInByb2QiOjAsImFtcCI6ZmFsc2V9" target="_blank" rel="nofollow sponsored noopener" style="word-wrap:break-word;"><img src="https://hbb.afl.rakuten.co.jp/hgb/5a7600c1.7e113146.5a7600c2.af773162/?me_id=1213310&item_id=16577727&pc=https%3A%2F%2Fthumbnail.image.rakuten.co.jp%2F%400_mall%2Fbook%2Fcabinet%2F9796%2F4959241749796.jpg%3F_ex%3D300x300&s=300x300&t=pict" border="0" style="margin:2px" alt="" title=""></a>` },
+      { name:"ハウルの動く城（ブルーレイ）", why:"カルシファーのベーコンエッグが食べたくなる。", rakuten:`<a href="https://hb.afl.rakuten.co.jp/ichiba/5a7600c1.7e113146.5a7600c2.af773162/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbook%2F11326851%2F&link_type=pict&ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJwaWN0Iiwic2l6ZSI6IjMwMHgzMDAiLCJuYW0iOjEsIm5hbXAiOiJyaWdodCIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MCwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjEsInByb2QiOjAsImFtcCI6ZmFsc2V9" target="_blank" rel="nofollow sponsored noopener" style="word-wrap:break-word;"><img src="https://hbb.afl.rakuten.co.jp/hgb/5a7600c1.7e113146.5a7600c2.af773162/?me_id=1213310&item_id=15543800&pc=https%3A%2F%2Fthumbnail.image.rakuten.co.jp%2F%400_mall%2Fbook%2Fcabinet%2F2882%2F4959241712882.jpg%3F_ex%3D300x300&s=300x300&t=pict" border="0" style="margin:2px" alt="" title=""></a>` },
+    ]},
+  { id:"tabi", nav:"旅行", title:"ジブリをめぐる旅", sub:"モデルコースと、泊まれる宿", type:"courses",
+    lead:"映画の世界を思わせる場所と、そこに泊まれる宿を、旅のコースにしました。",
+    note:"ジブリパーク・ジブリ美術館のチケットは、公式サイトでの日時指定の事前予約制です。チケットを取ってから宿を予約するのがおすすめです。",
+    items:[
+      { no:"Course 1", place:"愛知・長久手／瀬戸", name:"ジブリパークを、1泊2日でゆっくり",
+        story:"ジブリパークは5つのエリアに分かれていて、1日ではとても回りきれません。焼きもののまち瀬戸に泊まれば、パークまで車で約15分。2日に分けて、のんびり歩けます。",
+        tip:"チケット付きのツアーは、JTBなどの旅行会社が販売しています。",
+        links:[
+          { label:"瀬戸パークホテル（ジブリパーク観光向けのプランあり）", url:`https://hb.afl.rakuten.co.jp/hgc/5b2a4341.b31e6666.5b2a4342.ae425ca7/?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F3079%2F3079.html&link_type=hybrid_url&ut=eyJwYWdlIjoidXJsIiwidHlwZSI6Imh5YnJpZF91cmwiLCJjb2wiOjF9` },
+          { label:"ジブリパーク周辺の宿をまとめて探す", url:`https://hb.afl.rakuten.co.jp/hgc/5b2a4341.b31e6666.5b2a4342.ae425ca7/?pc=https%3A%2F%2Fkw.travel.rakuten.co.jp%2Fkeyword%2FSearch.do%3Ff_query%3D%2583W%2583u%2583%258A%2583p%2581%255B%2583N&link_type=hybrid_url&ut=eyJwYWdlIjoidXJsIiwidHlwZSI6Imh5YnJpZF91cmwiLCJjb2wiOjF9` },
+        ]},
+      { no:"Course 2", place:"群馬・長野・愛媛", name:"『千と千尋』の湯屋みたいな、温泉宿へ",
+        story:"「油屋のモデルでは？」とファンの間で言われてきた、古い木造の温泉宿があります。赤い橋がかかる四万温泉の積善館、夜の灯りが美しい渋温泉の金具屋、道後温泉の老舗ふなや。宮崎監督は特定のモデルはないと話していますが、湯屋の空気を感じられる宿です。",
+        links:[
+          { label:"四万温泉　積善館本館（群馬）", url:`https://hb.afl.rakuten.co.jp/hgc/5b2a4341.b31e6666.5b2a4342.ae425ca7/?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F76360%2F76360.html&link_type=hybrid_url&ut=eyJwYWdlIjoidXJsIiwidHlwZSI6Imh5YnJpZF91cmwiLCJjb2wiOjF9` },
+          { label:"渋温泉　歴史の宿　金具屋（長野）", url:`https://hb.afl.rakuten.co.jp/hgc/5b2a4341.b31e6666.5b2a4342.ae425ca7/?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F32044%2F32044.html&link_type=hybrid_url&ut=eyJwYWdlIjoidXJsIiwidHlwZSI6Imh5YnJpZF91cmwiLCJjb2wiOjF9` },
+          { label:"道後温泉　ふなや（愛媛）", html:`<a href="https://hb.afl.rakuten.co.jp/hgc/5b2a4341.b31e6666.5b2a4342.ae425ca7/?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F11332%2F11332.html&link_type=text&ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJ0ZXh0Iiwic2l6ZSI6IjEwMHgxMDAiLCJuYW0iOjEsIm5hbXAiOiJyaWdodCIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MCwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjEsInByb2QiOjAsImFtcCI6ZmFsc2V9" target="_blank" rel="nofollow sponsored noopener" style="word-wrap:break-word;">道後温泉　ふなや</a>` },
+        ]},
+      { no:"Course 3", place:"東京・三鷹／目黒", name:"東京で、ジブリの一日",
+        story:"昼は井の頭公園を歩いて、三鷹の森ジブリ美術館へ。夜は、湯屋の内装の参考になったと言われる雅叙園へ。豪華な装飾の「百段階段」で知られるホテルです。",
+        links:[
+          { label:"雅叙園東京（目黒）", url:`https://hb.afl.rakuten.co.jp/hgc/5b2a4341.b31e6666.5b2a4342.ae425ca7/?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F201884%2F201884.html&link_type=hybrid_url&ut=eyJwYWdlIjoidXJsIiwidHlwZSI6Imh5YnJpZF91cmwiLCJjb2wiOjF9` },
+          { label:"ジブリ美術館の近くの宿を探す", url:`https://hb.afl.rakuten.co.jp/hgc/5b2a4341.b31e6666.5b2a4342.ae425ca7/?pc=https%3A%2F%2Fkw.travel.rakuten.co.jp%2Fkeyword%2FSearch.do%3Ff_query%3D%2583W%2583u%2583%258A%2594%25FC%258Fp%258A%25D9&link_type=hybrid_url&ut=eyJwYWdlIjoidXJsIiwidHlwZSI6Imh5YnJpZF91cmwiLCJjb2wiOjF9` },
+        ]},
+      { no:"Course 4", place:"鹿児島・屋久島", name:"『もののけ姫』の森を歩く、屋久島",
+        story:"白谷雲水峡には「もののけの森」と呼ばれる、一面が苔におおわれた森があります。初めてでも、ガイドさんと一緒なら半日で歩けます。島には2泊以上がおすすめです。",
+        links:[
+          { label:"「もののけの森」を目指す半日ツアー（楽天トラベル観光体験）", url:`https://hb.afl.rakuten.co.jp/hgc/5b2a4341.b31e6666.5b2a4342.ae425ca7/?pc=https%3A%2F%2Fexperiences.travel.rakuten.co.jp%2Fexperiences%2F34542&link_type=hybrid_url&ut=eyJwYWdlIjoidXJsIiwidHlwZSI6Imh5YnJpZF91cmwiLCJjb2wiOjF9` },
+          { label:"屋久島の宿を探す", url:`https://hb.afl.rakuten.co.jp/hgc/5b2a4341.b31e6666.5b2a4342.ae425ca7/?pc=https%3A%2F%2Fkw.travel.rakuten.co.jp%2Fkeyword%2FSearch.do%3Ff_query%3D%2589%25AE%258Bv%2593%2587&link_type=hybrid_url&ut=eyJwYWdlIjoidXJsIiwidHlwZSI6Imh5YnJpZF91cmwiLCJjb2wiOjF9` },
+        ]},
+      { no:"Course 5", place:"広島・福山", name:"『崖の上のポニョ』の港町、鞆の浦",
+        story:"宮崎監督が滞在して、ポニョの構想を練ったと言われる港町です。古い町並みと、静かな瀬戸内の海。港を見下ろす温泉宿に泊まって、ゆっくり歩きたいまちです。",
+        links:[
+          { label:"鞆の浦の宿を探す", url:`https://hb.afl.rakuten.co.jp/hgc/5b2a4341.b31e6666.5b2a4342.ae425ca7/?pc=https%3A%2F%2Fkw.travel.rakuten.co.jp%2Fkeyword%2FSearch.do%3Ff_query%3D%25E8%25DB%2582%25CC%2589Y&link_type=hybrid_url&ut=eyJwYWdlIjoidXJsIiwidHlwZSI6Imh5YnJpZF91cmwiLCJjb2wiOjF9` },
+        ]},
     ]},
   { id:"tool", nav:"作り方", title:"動画の作り方", sub:"使っているツール", type:"tool",
     items:[
@@ -307,25 +373,29 @@ const SECTIONS = [
 /* ---------- render ---------- */
 const $ = s => document.querySelector(s);
 const pad = n => String(n).padStart(2,"0");
+const A = (url,label,cls="btn") => `<a class="${cls}" href="${url}" target="_blank" rel="nofollow sponsored noopener">${label}</a>`;
 let html = "", nav = "";
 SECTIONS.forEach((s,i)=>{
   nav += `<li><a href="#${s.id}" data-id="${s.id}">${s.nav}</a></li>`;
   html += `<section class="sec" id="${s.id}"><div class="sec-head rv"><div class="num">${pad(i+1)}</div><h2><span class="sub">${s.sub}</span>${s.title}</h2>${s.lead?`<p class="lead">${s.lead}</p>`:""}</div>`;
   if(s.note) html += `<p class="note rv">${s.note}</p>`;
-  if(s.type==="trips"){
-    html += `<div class="trips">` + s.items.map(it=>`<div class="trip rv"><div><div class="place">${it.place}</div><h3>${it.name}</h3><p>${it.why}</p></div><div class="go">${
-      it.travel ? `<a class="btn" href="${it.travel}" target="_blank" rel="nofollow sponsored noopener">楽天トラベルで宿を探す</a>`
-                : `<span class="textlink">楽天トラベル：${it.rakuten}</span>`
-    }<small>PR・楽天トラベルへ移動します</small></div></div>`).join("") + `</div>`;
+  if(s.type==="courses"){
+    html += `<div class="courses">` + s.items.map(c=>`<article class="course rv">
+      <div class="c-head"><span class="c-no">${c.no}</span><span class="place">${c.place}</span></div>
+      <h3>${c.name}</h3><p class="story">${c.story}</p>${c.tip?`<p class="tip">${c.tip}</p>`:""}
+      <ul class="stays">${c.links.map(l=>`<li>${l.url?A(l.url,l.label,"stay"):`<span class="stay plain">${l.html}</span>`}</li>`).join("")}</ul>
+      <small class="c-pr">PR・楽天トラベルへ移動します</small></article>`).join("") + `</div>`;
   } else if(s.type==="tool"){
-    html += s.items.map(it=>`<div class="tool rv"><div><h3>${it.name}</h3><p>${it.why}</p></div><a class="btn" href="${it.link}" target="_blank" rel="nofollow sponsored noopener">${it.label}</a></div>`).join("");
+    html += s.items.map(it=>`<div class="tool rv"><div><h3>${it.name}</h3><p>${it.why}</p></div>${A(it.link,it.label)}</div>`).join("");
   } else {
-    html += `<div class="grid">` + s.items.map(it=>`<article class="card rv"><span class="prtag">PR</span><div class="photo">${it.rakuten}</div><div class="via">写真から楽天市場へ</div><h3>${it.name}</h3><p>${it.why}</p></article>`).join("") + `</div>`;
+    html += `<div class="grid">` + s.items.map(it=>`<article class="card rv${it.isNew?" is-new":""}"><span class="prtag">PR</span>${it.isNew?`<span class="newtag">NEW</span>`:""}<div class="photo">${it.rakuten}</div><div class="via">写真から楽天市場へ</div>${it.video?`<p class="vtag">動画：${it.video}</p>`:""}<h3>${it.name}</h3><p>${it.why}</p></article>`).join("") + `</div>`;
+    if(s.store) html += `<div class="store rv">${A(s.store.url,s.store.label)}<small>PR・楽天ブックスへ移動します</small></div>`;
   }
   html += `</section>`;
 });
 $("#sections").innerHTML = html;
 $("#navlist").innerHTML = nav;
+$("#latest").innerHTML = `<a href="${LATEST.jump}"><span class="newtag">NEW</span>最新の動画「${LATEST.video}」のアイテムはこちら<i>→</i></a>`;
 
 /* ---------- reveal & nav highlight ---------- */
 const io = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target);} }),{rootMargin:"0px 0px -8% 0px"});
