@@ -135,6 +135,9 @@ footer .copy{margin-top:28px;font-family:var(--latin);font-style:italic;font-siz
 .course{background:#fbf8f1;border-radius:22px;padding:26px 24px 22px;box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 10px 30px -18px rgba(38,49,42,.35)}
 .c-head{display:flex;align-items:baseline;gap:14px;margin-bottom:6px}
 .c-no{font-family:var(--latin);font-style:italic;font-size:20px;color:var(--moss)}
+.c-img{position:relative;margin:-26px -24px 18px;border-radius:22px 22px 0 0;overflow:hidden;aspect-ratio:16/9}
+.c-img img{width:100%;height:100%;object-fit:cover;display:block}
+.c-img figcaption{position:absolute;right:10px;bottom:8px;font-size:10px;letter-spacing:.1em;color:#fff;background:rgba(0,0,0,.35);border-radius:999px;padding:1px 9px}
 .course .place{font-size:11.5px;letter-spacing:.14em;color:var(--mute);font-weight:500}
 .course h3{font-family:var(--mincho);font-weight:600;font-size:19px;line-height:1.6;letter-spacing:.06em;margin-bottom:10px}
 .story{color:var(--ink2);font-size:13.5px;line-height:2}
@@ -296,33 +299,33 @@ const SECTIONS = [
     lead:"映画の世界を思わせる場所と、そこに泊まれる宿を、旅のコースにしました。",
     note:"ジブリパーク・ジブリ美術館のチケットは、公式サイトでの日時指定の事前予約制です。チケットを取ってから宿を予約するのがおすすめです。",
     items:[
-      { no:"Course 1", place:"愛知・長久手／瀬戸", name:"ジブリパークを、1泊2日でゆっくり",
+      { img:"course/c1.jpg", no:"Course 1", place:"愛知・長久手／瀬戸", name:"ジブリパークを、1泊2日でゆっくり",
         story:"ジブリパークは5つのエリアに分かれていて、1日ではとても回りきれません。焼きもののまち瀬戸に泊まれば、パークまで車で約15分。2日に分けて、のんびり歩けます。",
         tip:"チケット付きのツアーは、JTBなどの旅行会社が販売しています。",
         links:[
           { label:"瀬戸パークホテル（ジブリパーク観光向けのプランあり）", url:`https://hb.afl.rakuten.co.jp/hgc/5b2a4341.b31e6666.5b2a4342.ae425ca7/?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F3079%2F3079.html&link_type=hybrid_url&ut=eyJwYWdlIjoidXJsIiwidHlwZSI6Imh5YnJpZF91cmwiLCJjb2wiOjF9` },
           { label:"ジブリパーク周辺の宿をまとめて探す", url:`https://hb.afl.rakuten.co.jp/hgc/5b2a4341.b31e6666.5b2a4342.ae425ca7/?pc=https%3A%2F%2Fkw.travel.rakuten.co.jp%2Fkeyword%2FSearch.do%3Ff_query%3D%2583W%2583u%2583%258A%2583p%2581%255B%2583N&link_type=hybrid_url&ut=eyJwYWdlIjoidXJsIiwidHlwZSI6Imh5YnJpZF91cmwiLCJjb2wiOjF9` },
         ]},
-      { no:"Course 2", place:"群馬・長野・愛媛", name:"『千と千尋』の湯屋みたいな、温泉宿へ",
+      { img:"course/c2.jpg", no:"Course 2", place:"群馬・長野・愛媛", name:"『千と千尋』の湯屋みたいな、温泉宿へ",
         story:"「油屋のモデルでは？」とファンの間で言われてきた、古い木造の温泉宿があります。赤い橋がかかる四万温泉の積善館、夜の灯りが美しい渋温泉の金具屋、道後温泉の老舗ふなや。宮崎監督は特定のモデルはないと話していますが、湯屋の空気を感じられる宿です。",
         links:[
           { label:"四万温泉　積善館本館（群馬）", url:`https://hb.afl.rakuten.co.jp/hgc/5b2a4341.b31e6666.5b2a4342.ae425ca7/?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F76360%2F76360.html&link_type=hybrid_url&ut=eyJwYWdlIjoidXJsIiwidHlwZSI6Imh5YnJpZF91cmwiLCJjb2wiOjF9` },
           { label:"渋温泉　歴史の宿　金具屋（長野）", url:`https://hb.afl.rakuten.co.jp/hgc/5b2a4341.b31e6666.5b2a4342.ae425ca7/?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F32044%2F32044.html&link_type=hybrid_url&ut=eyJwYWdlIjoidXJsIiwidHlwZSI6Imh5YnJpZF91cmwiLCJjb2wiOjF9` },
           { label:"道後温泉　ふなや（愛媛）", html:`<a href="https://hb.afl.rakuten.co.jp/hgc/5b2a4341.b31e6666.5b2a4342.ae425ca7/?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F11332%2F11332.html&link_type=text&ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJ0ZXh0Iiwic2l6ZSI6IjEwMHgxMDAiLCJuYW0iOjEsIm5hbXAiOiJyaWdodCIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MCwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjEsInByb2QiOjAsImFtcCI6ZmFsc2V9" target="_blank" rel="nofollow sponsored noopener" style="word-wrap:break-word;">道後温泉　ふなや</a>` },
         ]},
-      { no:"Course 3", place:"東京・三鷹／目黒", name:"東京で、ジブリの一日",
+      { img:"course/c3.jpg", no:"Course 3", place:"東京・三鷹／目黒", name:"東京で、ジブリの一日",
         story:"昼は井の頭公園を歩いて、三鷹の森ジブリ美術館へ。夜は、湯屋の内装の参考になったと言われる雅叙園へ。豪華な装飾の「百段階段」で知られるホテルです。",
         links:[
           { label:"雅叙園東京（目黒）", url:`https://hb.afl.rakuten.co.jp/hgc/5b2a4341.b31e6666.5b2a4342.ae425ca7/?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F201884%2F201884.html&link_type=hybrid_url&ut=eyJwYWdlIjoidXJsIiwidHlwZSI6Imh5YnJpZF91cmwiLCJjb2wiOjF9` },
           { label:"ジブリ美術館の近くの宿を探す", url:`https://hb.afl.rakuten.co.jp/hgc/5b2a4341.b31e6666.5b2a4342.ae425ca7/?pc=https%3A%2F%2Fkw.travel.rakuten.co.jp%2Fkeyword%2FSearch.do%3Ff_query%3D%2583W%2583u%2583%258A%2594%25FC%258Fp%258A%25D9&link_type=hybrid_url&ut=eyJwYWdlIjoidXJsIiwidHlwZSI6Imh5YnJpZF91cmwiLCJjb2wiOjF9` },
         ]},
-      { no:"Course 4", place:"鹿児島・屋久島", name:"『もののけ姫』の森を歩く、屋久島",
+      { img:"course/c4.jpg", no:"Course 4", place:"鹿児島・屋久島", name:"『もののけ姫』の森を歩く、屋久島",
         story:"白谷雲水峡には「もののけの森」と呼ばれる、一面が苔におおわれた森があります。初めてでも、ガイドさんと一緒なら半日で歩けます。島には2泊以上がおすすめです。",
         links:[
           { label:"「もののけの森」を目指す半日ツアー（楽天トラベル観光体験）", url:`https://hb.afl.rakuten.co.jp/hgc/5b2a4341.b31e6666.5b2a4342.ae425ca7/?pc=https%3A%2F%2Fexperiences.travel.rakuten.co.jp%2Fexperiences%2F34542&link_type=hybrid_url&ut=eyJwYWdlIjoidXJsIiwidHlwZSI6Imh5YnJpZF91cmwiLCJjb2wiOjF9` },
           { label:"屋久島の宿を探す", url:`https://hb.afl.rakuten.co.jp/hgc/5b2a4341.b31e6666.5b2a4342.ae425ca7/?pc=https%3A%2F%2Fkw.travel.rakuten.co.jp%2Fkeyword%2FSearch.do%3Ff_query%3D%2589%25AE%258Bv%2593%2587&link_type=hybrid_url&ut=eyJwYWdlIjoidXJsIiwidHlwZSI6Imh5YnJpZF91cmwiLCJjb2wiOjF9` },
         ]},
-      { no:"Course 5", place:"広島・福山", name:"『崖の上のポニョ』の港町、鞆の浦",
+      { img:"course/c5.jpg", no:"Course 5", place:"広島・福山", name:"『崖の上のポニョ』の港町、鞆の浦",
         story:"宮崎監督が滞在して、ポニョの構想を練ったと言われる港町です。古い町並みと、静かな瀬戸内の海。港を見下ろす温泉宿に泊まって、ゆっくり歩きたいまちです。",
         links:[
           { label:"鞆の浦の宿を探す", url:`https://hb.afl.rakuten.co.jp/hgc/5b2a4341.b31e6666.5b2a4342.ae425ca7/?pc=https%3A%2F%2Fkw.travel.rakuten.co.jp%2Fkeyword%2FSearch.do%3Ff_query%3D%25E8%25DB%2582%25CC%2589Y&link_type=hybrid_url&ut=eyJwYWdlIjoidXJsIiwidHlwZSI6Imh5YnJpZF91cmwiLCJjb2wiOjF9` },
@@ -340,7 +343,7 @@ SECTIONS.forEach((s,i)=>{
   html += `<section class="sec" id="${s.id}"><div class="sec-head rv"><div class="num">${pad(i+1)}</div><h2><span class="sub">${s.sub}</span>${s.title}</h2>${s.lead?`<p class="lead">${s.lead}</p>`:""}</div>`;
   if(s.note) html += `<p class="note rv">${s.note}</p>`;
   if(s.type==="courses"){
-    html += `<div class="courses">` + s.items.map(c=>`<article class="course rv">
+    html += `<div class="courses">` + s.items.map(c=>`<article class="course rv">${c.img?`<figure class="c-img"><img src="${c.img}" alt="" loading="lazy" width="960" height="540"><figcaption>イメージ</figcaption></figure>`:""}
       <div class="c-head"><span class="c-no">${c.no}</span><span class="place">${c.place}</span></div>
       <h3>${c.name}</h3><p class="story">${c.story}</p>${c.tip?`<p class="tip">${c.tip}</p>`:""}
       <ul class="stays">${c.links.map(l=>`<li>${l.url?A(l.url,l.label,"stay"):`<span class="stay plain">${l.html}</span>`}</li>`).join("")}</ul>
