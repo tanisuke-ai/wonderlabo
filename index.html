@@ -163,7 +163,11 @@ a.stay:hover::after{transform:translateX(4px)}
   .card .newtag{top:9px;right:9px;font-size:9px;padding:0 6px}
   .wrap{padding:0 14px}
   .sec{padding:48px 0 24px}
-  .sec-head{margin-bottom:22px;padding-bottom:14px}
+  .sec-head{margin-bottom:16px;padding-bottom:12px}
+  #sections .sec:first-child{padding-top:18px}
+  .sec-head .lead{font-size:12px;line-height:1.8;margin-top:4px}
+  .sec-head .num{display:none}
+  .sec-head h2{font-size:20px}
   .trip{grid-template-columns:1fr}
   .trip .go{text-align:left;margin-top:8px}
   .tool{grid-template-columns:1fr}
@@ -189,21 +193,18 @@ a.stay:hover::after{transform:translateX(4px)}
 </header>
 
 <main>
+  <nav class="nav" aria-label="カテゴリ"><ul id="navlist"></ul></nav>
+
+  <div class="wrap" id="sections"></div>
+
   <div class="wrap">
     <section class="letter rv" id="letter">
       <p class="tag">— a letter —</p>
       いつも動画を見てくれて、ありがとうございます。<br>
-      「トトロのお腹で寝たい」「ネコバスに乗りたい」。<br>
-      コメントでもらった声をもとに、<b>おうちで少しだけ“あの世界”に近づけるもの</b>と、<b>本当に行ける場所</b>を集めました。<br>
-      長く大切にできるよう、公式のものや、つくりのいいものを選んでいます。
+      コメントでもらった声をもとに、<b>おうちで“あの世界”に近づけるもの</b>と、<b>本当に行ける場所</b>を集めました。
       <p class="sign">ワンダーラボ ＠wonder.labo.ai</p>
     </section>
   </div>
-
-  <nav class="nav" aria-label="カテゴリ"><ul id="navlist"></ul></nav>
-  <div class="latest rv" id="latest"></div>
-
-  <div class="wrap" id="sections"></div>
 
   <div class="marquee" aria-hidden="true"><div><span>the wind is rising · a little souvenir from a world of maybe · </span><span>the wind is rising · a little souvenir from a world of maybe · </span></div></div>
 </main>
@@ -340,7 +341,7 @@ SECTIONS.forEach((s,i)=>{
 });
 $("#sections").innerHTML = html;
 $("#navlist").innerHTML = nav;
-$("#latest").innerHTML = `<a href="${LATEST.jump}"><span class="newtag">NEW</span>最新の動画「${LATEST.video}」のアイテムはこちら<i>→</i></a>`;
+
 
 /* ---------- reveal & nav highlight ---------- */
 const io = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target);} }),{rootMargin:"0px 0px -8% 0px"});
