@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ワンダーラボのおみやげ帖</title>
-<meta name="description" content="もしもの世界で見つけたもの。動画で人気だったグッズや、本当に行ける場所を集めたワンダーラボのおみやげ帖。">
+<title>ワンダーラボのおみやげ屋さん</title>
+<meta name="description" content="もしもの世界で見つけたもの。動画で人気だったグッズや、本当に行ける場所を集めたワンダーラボのおみやげ屋さん。">
 <meta name="theme-color" content="#f4efe4">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -167,6 +167,9 @@ a.stay:hover::after{transform:translateX(4px)}
   #sections .sec:first-child{padding-top:18px}
   .sec-head .lead{font-size:12px;line-height:1.8;margin-top:4px}
   .sec-head .num{display:none}
+  .nav{padding:0 8px}
+  .nav ul{gap:0;padding:4px}
+  .nav a{font-size:12px;padding:6px 9px;letter-spacing:.02em}
   .sec-head h2{font-size:20px}
   .trip{grid-template-columns:1fr}
   .trip .go{text-align:left;margin-top:8px}
@@ -187,7 +190,7 @@ a.stay:hover::after{transform:translateX(4px)}
   <img class="hero-img" src="hero.jpg" alt="" width="1536" height="864">
   <div class="hero-copy">
     <p class="eyebrow">Wonder Labo</p>
-    <h1 class="htitle"><small>ワンダーラボの</small>おみやげ帖</h1>
+    <h1 class="htitle"><small>ワンダーラボの</small>おみやげ屋さん</h1>
     <p class="catch">もしもの世界で、見つけたもの。</p>
   </div>
 </header>
@@ -231,6 +234,16 @@ a.stay:hover::after{transform:translateX(4px)}
 const LATEST = { video:"トトロホテルとラピュタホテル", jump:"#goods" };
 
 const SECTIONS = [
+  { id:"popular", nav:"人気", title:"よく選ばれているもの", sub:"人気",
+    lead:"たくさんの人に選ばれて、評価も高いものを集めました。",
+    items:[
+      { name:"風の谷のナウシカ 全7巻セット（ワイド判）", why:"映画の先まで描かれた、宮崎駿監督の原作まんが。箱入りの7巻セット。", rakuten:`<a href="https://hb.afl.rakuten.co.jp/ichiba/5a7600c1.7e113146.5a7600c2.af773162/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbook%2F1606052%2F&link_type=pict&ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJwaWN0Iiwic2l6ZSI6IjMwMHgzMDAiLCJuYW0iOjEsIm5hbXAiOiJyaWdodCIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MCwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjEsInByb2QiOjAsImFtcCI6ZmFsc2V9" target="_blank" rel="nofollow sponsored noopener" style="word-wrap:break-word;"><img src="https://hbb.afl.rakuten.co.jp/hgb/5a7600c1.7e113146.5a7600c2.af773162/?me_id=1213310&item_id=11201985&pc=https%3A%2F%2Fthumbnail.image.rakuten.co.jp%2F%400_mall%2Fbook%2Fcabinet%2F0106%2F9784192100106.jpg%3F_ex%3D300x300&s=300x300&t=pict" border="0" style="margin:2px" alt="" title=""></a>` },
+      { name:"スタジオジブリの歌（CD）", why:"「さんぽ」「君をのせて」など、ジブリの主題歌をまとめた2枚組。", rakuten:`<a href="https://hb.afl.rakuten.co.jp/ichiba/5a7600c1.7e113146.5a7600c2.af773162/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbook%2F5846326%2F&link_type=pict&ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJwaWN0Iiwic2l6ZSI6IjMwMHgzMDAiLCJuYW0iOjEsIm5hbXAiOiJyaWdodCIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MCwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjEsInByb2QiOjAsImFtcCI6ZmFsc2V9" target="_blank" rel="nofollow sponsored noopener" style="word-wrap:break-word;"><img src="https://hbb.afl.rakuten.co.jp/hgb/5a7600c1.7e113146.5a7600c2.af773162/?me_id=1213310&item_id=13041554&pc=https%3A%2F%2Fthumbnail.image.rakuten.co.jp%2F%400_mall%2Fbook%2Fcabinet%2F1932%2F4988008991932.jpg%3F_ex%3D300x300&s=300x300&t=pict" border="0" style="margin:2px" alt="" title=""></a>` },
+      { name:"となりのトトロ（徳間アニメ絵本）", why:"映画の場面そのままの絵で読める絵本。子どもへの贈りものにも。", rakuten:`<a href="https://hb.afl.rakuten.co.jp/ichiba/5a7600c1.7e113146.5a7600c2.af773162/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbook%2F311629%2F&link_type=pict&ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJwaWN0Iiwic2l6ZSI6IjMwMHgzMDAiLCJuYW0iOjEsIm5hbXAiOiJyaWdodCIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MCwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjEsInByb2QiOjAsImFtcCI6ZmFsc2V9" target="_blank" rel="nofollow sponsored noopener" style="word-wrap:break-word;"><img src="https://hbb.afl.rakuten.co.jp/hgb/5a7600c1.7e113146.5a7600c2.af773162/?me_id=1213310&item_id=10216460&pc=https%3A%2F%2Fthumbnail.image.rakuten.co.jp%2F%400_mall%2Fbook%2Fcabinet%2F6844%2F9784197036844_1_2.jpg%3F_ex%3D300x300&s=300x300&t=pict" border="0" style="margin:2px" alt="" title=""></a>` },
+      { name:"王の飛行石 ホルダー", why:"シータの胸元で光る、ラピュタの飛行石。小さなおみやげに。", rakuten:`<a href="https://hb.afl.rakuten.co.jp/ichiba/5b2a3360.1746391e.5b2a3361.393c9fc5/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fdonguri%2F10001970%2F&link_type=pict&ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJwaWN0Iiwic2l6ZSI6IjMwMHgzMDAiLCJuYW0iOjEsIm5hbXAiOiJyaWdodCIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MCwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjEsInByb2QiOjAsImFtcCI6ZmFsc2V9" target="_blank" rel="nofollow sponsored noopener" style="word-wrap:break-word;"><img src="https://hbb.afl.rakuten.co.jp/hgb/5b2a3360.1746391e.5b2a3361.393c9fc5/?me_id=1198708&item_id=10001970&pc=https%3A%2F%2Fthumbnail.image.rakuten.co.jp%2F%400_mall%2Fdonguri%2Fcabinet%2Flaputa%2F231-000588-000.jpg%3F_ex%3D300x300&s=300x300&t=pict" border="0" style="margin:2px" alt="" title=""></a>` },
+      { name:"カオナシしょうゆ差し", why:"カオナシが手からしょうゆを出してくれる、食卓の名脇役。", rakuten:`<a href="https://hb.afl.rakuten.co.jp/ichiba/5b2a3360.1746391e.5b2a3361.393c9fc5/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fdonguri%2F10007141%2F&link_type=pict&ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJwaWN0Iiwic2l6ZSI6IjMwMHgzMDAiLCJuYW0iOjEsIm5hbXAiOiJyaWdodCIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MCwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjEsInByb2QiOjAsImFtcCI6ZmFsc2V9" target="_blank" rel="nofollow sponsored noopener" style="word-wrap:break-word;"><img src="https://hbb.afl.rakuten.co.jp/hgb/5b2a3360.1746391e.5b2a3361.393c9fc5/?me_id=1198708&item_id=10007141&pc=https%3A%2F%2Fthumbnail.image.rakuten.co.jp%2F%400_mall%2Fdonguri%2Fcabinet%2Fchihiro%2F221-000767-000.jpg%3F_ex%3D300x300&s=300x300&t=pict" border="0" style="margin:2px" alt="" title=""></a>` },
+      { name:"ジジのマグカップ", why:"魔女の宅急便のジジがちょこんと座る、毎日つかえるマグ。", rakuten:`<a href="https://hb.afl.rakuten.co.jp/ichiba/5b2a3360.1746391e.5b2a3361.393c9fc5/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fdonguri%2F10002351%2F&link_type=pict&ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJwaWN0Iiwic2l6ZSI6IjMwMHgzMDAiLCJuYW0iOjEsIm5hbXAiOiJyaWdodCIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MCwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjEsInByb2QiOjAsImFtcCI6ZmFsc2V9" target="_blank" rel="nofollow sponsored noopener" style="word-wrap:break-word;"><img src="https://hbb.afl.rakuten.co.jp/hgb/5b2a3360.1746391e.5b2a3361.393c9fc5/?me_id=1198708&item_id=10002351&pc=https%3A%2F%2Fthumbnail.image.rakuten.co.jp%2F%400_mall%2Fdonguri%2Fcabinet%2Fmajyotaku%2Fmajyotaku3%2F221-000782-000.jpg%3F_ex%3D300x300&s=300x300&t=pict" border="0" style="margin:2px" alt="" title=""></a>` },
+    ] },
   { id:"goods", nav:"グッズ", title:"そばに置きたいグッズ", sub:"ぬいぐるみ・雑貨・おくりもの",
     lead:"公式のものや、つくりのいいものだけを選んでいます。自分へのごほうびにも、贈りものにも。",
     items:[
