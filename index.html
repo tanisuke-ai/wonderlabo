@@ -34,6 +34,9 @@ body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:50;
 .pr{position:relative;z-index:20;background:var(--forest);color:#e9e4d6;font-size:11px;letter-spacing:.08em;text-align:center;padding:7px 14px;line-height:1.6}
 .pr b{display:inline-block;border:1px solid rgba(233,228,214,.6);border-radius:3px;padding:0 5px;margin-right:8px;font-weight:500;font-size:10px}
 
+.grid:not(.open) .card.more{display:none}
+.morebtn{display:flex;align-items:center;justify-content:center;gap:8px;margin:18px auto 0;font:inherit;font-size:13px;letter-spacing:.08em;color:var(--forest);background:transparent;border:1px solid var(--forest);border-radius:999px;padding:10px 26px;cursor:pointer}
+.morebtn i{font-style:normal}
 /* ================= HERO ================= */
 .hero{position:relative;overflow:hidden;aspect-ratio:2/1;max-height:420px;width:100%;background:#cfdccb}
 .hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
@@ -146,8 +149,6 @@ a.stay:hover::after{transform:translateX(4px)}
 .c-pr{display:block;margin-top:10px;font-size:10.5px;color:var(--mute);letter-spacing:.08em}
 
 /* reveal */
-.rv{opacity:0;transform:translateY(26px);transition:opacity 1.1s cubic-bezier(.2,.7,.2,1),transform 1.1s cubic-bezier(.2,.7,.2,1)}
-.rv.in{opacity:1;transform:none}
 
 @media (max-width:640px){
   body{font-size:14.5px}
@@ -347,18 +348,18 @@ SECTIONS.forEach((s,i)=>{
   } else if(s.type==="tool"){
     html += s.items.map(it=>`<div class="tool rv"><div><h3>${it.name}</h3><p>${it.why}</p></div>${A(it.link,it.label)}</div>`).join("");
   } else {
-    html += `<div class="grid">` + s.items.map(it=>`<article class="card rv${it.isNew?" is-new":""}"><span class="prtag">PR</span>${it.isNew?`<span class="newtag">NEW</span>`:""}<div class="photo">${it.rakuten}</div><div class="via">写真から楽天市場へ</div>${it.video?`<p class="vtag">動画：${it.video}</p>`:""}<h3>${it.name}</h3><p>${it.why}</p></article>`).join("") + `</div>`;
+    html += `<div class="grid">` + s.items.map((it,k)=>`<article class="card rv${it.isNew?" is-new":""}${k>=6?" more":""}"><span class="prtag">PR</span>${it.isNew?`<span class="newtag">NEW</span>`:""}<div class="photo">${it.rakuten}</div><div class="via">写真から楽天市場へ</div>${it.video?`<p class="vtag">動画：${it.video}</p>`:""}<h3>${it.name}</h3><p>${it.why}</p></article>`).join("") + `</div>`;
+    if(s.items.length>6) html += `<button class="morebtn" type="button">もっと見る（あと${s.items.length-6}こ）<i>↓</i></button>`;
     if(s.store) html += `<div class="store rv">${A(s.store.url,s.store.label)}<small>PR・楽天ブックスへ移動します</small></div>`;
   }
   html += `</section>`;
 });
 $("#sections").innerHTML = html;
 $("#navlist").innerHTML = nav;
+document.querySelectorAll(".morebtn").forEach(b=>b.addEventListener("click",()=>{ b.previousElementSibling.classList.add("open"); b.remove(); }));
 
 
 /* ---------- reveal & nav highlight ---------- */
-const io = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target);} }),{rootMargin:"0px 0px -8% 0px"});
-document.querySelectorAll(".rv").forEach((el,i)=>{ el.style.transitionDelay = (el.classList.contains("card")||el.classList.contains("trip")) ? ((i%3)*90)+"ms" : "0ms"; io.observe(el); });
 const links = [...document.querySelectorAll(".nav a")];
 const so = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ links.forEach(a=>a.classList.toggle("on",a.dataset.id===e.target.id)); const on=links.find(a=>a.classList.contains("on")); on&&on.scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"}); } }),{rootMargin:"-45% 0px -50% 0px"});
 document.querySelectorAll(".sec").forEach(s=>so.observe(s));
