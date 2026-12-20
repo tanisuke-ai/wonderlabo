@@ -353,7 +353,7 @@ SECTIONS.forEach((s,i)=>{
     html += s.items.map(it=>`<div class="tool rv"><div><h3>${it.name}</h3><p>${it.why}</p></div>${A(it.link,it.label)}</div>`).join("");
   } else {
     html += `<div class="grid">` + s.items.map((it,k)=>`<article class="card rv${it.isNew?" is-new":""}${k>=6?" more":""}"><span class="prtag">PR</span>${it.isNew?`<span class="newtag">NEW</span>`:""}<div class="photo">${it.rakuten}</div><div class="via">写真から楽天市場へ</div>${it.video?`<p class="vtag">動画：${it.video}</p>`:""}<h3>${it.name}</h3><p>${it.why}</p></article>`).join("") + `</div>`;
-    if(s.items.length>6) html += `<button class="morebtn" type="button">もっと見る（あと${s.items.length-6}こ）<i>↓</i></button>`;
+    if(s.items.length>6) html += `<button class="morebtn" type="button">もっと見る<i>↓</i></button>`;
     if(s.store) html += `<div class="store rv">${A(s.store.url,s.store.label)}<small>PR・楽天ブックスへ移動します</small></div>`;
   }
   html += `</section>`;
