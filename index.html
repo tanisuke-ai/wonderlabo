@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ワンダーラボのおみやげ屋さん</title>
 <meta name="description" content="もしもの世界で見つけたもの。動画で人気だったグッズや、本当に行ける場所を集めたワンダーラボのおみやげ屋さん。">
-<meta name="theme-color" content="#f4efe4">
+<meta name="theme-color" content="#0f1a2b">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&display=swap" rel="stylesheet">
@@ -190,19 +190,88 @@ a.stay:hover::after{transform:translateX(4px)}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .rv{opacity:1!important;filter:none!important;transform:none!important}
 }
+
+/* ================= 夜のテーマパーク（2026-12-28） ================= */
+:root{--night:#0f1a2b;--brass:#d9b36c;--cream:#f3ead6;--timber:#20382e}
+body{background:linear-gradient(#152542,#0f1a2b 900px,#0d1522);background-color:var(--night);color:var(--cream)}
+.pr{background:#0b1320;color:#d8cfba}
+.lights{height:52px;margin:-14px 0 -18px;position:relative;z-index:3;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='52'%3E%3Cpath d='M0 6Q110 50 220 6' fill='none' stroke='%23080d14' stroke-width='1.6'/%3E%3Ccircle cx='22' cy='18' r='11' fill='%23ffc46b' opacity='.16'/%3E%3Ccircle cx='22' cy='18' r='6' fill='%23ffc46b' opacity='.3'/%3E%3Ccircle cx='22' cy='18' r='3' fill='%23fff0cf'/%3E%3Ccircle cx='66' cy='29' r='11' fill='%23ffc46b' opacity='.16'/%3E%3Ccircle cx='66' cy='29' r='6' fill='%23ffc46b' opacity='.3'/%3E%3Ccircle cx='66' cy='29' r='3' fill='%23fff0cf'/%3E%3Ccircle cx='110' cy='32' r='11' fill='%23ffc46b' opacity='.16'/%3E%3Ccircle cx='110' cy='32' r='6' fill='%23ffc46b' opacity='.3'/%3E%3Ccircle cx='110' cy='32' r='3' fill='%23fff0cf'/%3E%3Ccircle cx='154' cy='29' r='11' fill='%23ffc46b' opacity='.16'/%3E%3Ccircle cx='154' cy='29' r='6' fill='%23ffc46b' opacity='.3'/%3E%3Ccircle cx='154' cy='29' r='3' fill='%23fff0cf'/%3E%3Ccircle cx='198' cy='18' r='11' fill='%23ffc46b' opacity='.16'/%3E%3Ccircle cx='198' cy='18' r='6' fill='%23ffc46b' opacity='.3'/%3E%3Ccircle cx='198' cy='18' r='3' fill='%23fff0cf'/%3E%3C/svg%3E") repeat-x center top/220px 52px;pointer-events:none}
+
+/* トップ：お店の写真 */
+.hero{aspect-ratio:auto;height:min(600px,52vw);max-height:none;background:linear-gradient(#1d3f86,#152542)}
+.hero-img{left:auto;right:0;width:56%;object-position:50% 62%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 34%);mask-image:linear-gradient(90deg,transparent,#000 34%)}
+.hero::after{background:linear-gradient(transparent 70%,#14233e)}
+.hero-copy{left:max(6vw,calc(50vw - 520px))}
+.eyebrow{color:var(--brass)}
+.htitle{color:#fff8e8;text-shadow:0 2px 18px rgba(5,10,20,.55)}
+.htitle small,.catch{color:#f0e4c8;text-shadow:0 1px 10px rgba(5,10,20,.6)}
+
+/* コーナーの切りかえ：案内板 */
+.nav{margin-top:22px}
+.nav ul{background:rgba(24,44,36,.88);border:1px solid rgba(217,179,108,.55);box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.nav a{color:#e6dcc4}
+.nav a.on,.nav a:hover{background:var(--brass);color:#1c2a22}
+
+/* コーナー名：つり看板 */
+.sec-head{position:relative;display:block;width:fit-content;min-width:min(420px,86%);max-width:100%;margin:26px auto 30px;padding:20px 34px 18px;text-align:center;
+  background:linear-gradient(#284638,#1a3027);border:1px solid var(--brass);border-radius:6px;outline:1px solid rgba(217,179,108,.4);outline-offset:-7px;box-shadow:0 14px 30px rgba(0,0,0,.4)}
+.sec-head::before,.sec-head::after{content:"";position:absolute;bottom:100%;height:26px;width:2px;background:repeating-linear-gradient(var(--brass) 0 4px,#6d5427 4px 7px)}
+.sec-head::before{left:18%}.sec-head::after{right:18%}
+.num{display:none}
+.sec-head h2{color:#fbf2dc}
+.sec-head .sub{color:var(--brass)}
+.sec-head .lead{color:#ddd3bb;margin-top:6px}
+.note{margin-top:0;background:rgba(217,179,108,.12);color:#e6dcc4}
+
+/* 商品：明かりのついたショーウィンドウ */
+.grid{padding:18px;border:12px solid var(--timber);border-radius:8px;
+  background:radial-gradient(120% 420px at 50% 0,#f6cf86,#c98d45 55%,#8d5a2b) #8d5a2b;
+  box-shadow:0 0 0 1px rgba(217,179,108,.55),0 0 0 1px rgba(217,179,108,.5) inset,0 0 60px rgba(255,184,92,.2)}
+.card{color:var(--ink);border-radius:8px;box-shadow:0 8px 18px -8px rgba(60,30,5,.6)}
+.card:hover{box-shadow:0 16px 28px -10px rgba(60,30,5,.7)}
+.photo{border-radius:5px}
+.morebtn,.store .btn{color:#f8ecd0;border-color:var(--brass);background:linear-gradient(#284638,#1a3027);margin-top:22px}
+.morebtn i{color:var(--brass)}
+.store small{color:#b9b19d}
+
+/* 旅行・手紙・フッター */
+.course{color:var(--ink);border-radius:8px}
+.c-img{border-radius:8px 8px 0 0}
+.letter{color:#efe5cf}
+.letter .tag{color:var(--brass)}
+.letter .sign{color:#c6bda7}
+footer{margin-top:20px;background:linear-gradient(#0d1522,rgba(13,21,34,.72) 45%,rgba(9,14,23,.9)),url(street_night.jpg) center/cover;padding-top:72px}
+footer .bye{font-family:var(--mincho);font-size:19px;letter-spacing:.1em;color:#fbf2dc;margin-bottom:18px}
+
+@media (max-width:640px){
+  .hero{height:142vw}
+  footer .bye{font-size:16px;letter-spacing:.06em}
+  .hero-img{width:100%;object-position:top;-webkit-mask-image:none;mask-image:none}
+  .hero::after{background:linear-gradient(transparent 78%,#14233e)}
+  .hero-copy{left:18px;top:16px;transform:none}
+  .htitle{font-size:8.6vw;margin:.05em 0 .15em}
+  .lights{margin-top:-20px}
+  .nav{margin:16px 0 12px}
+  .sec-head{min-width:78%;padding:16px 20px 14px;margin:24px auto 20px}
+  #sections .sec:first-child{padding-top:14px}
+  .grid{gap:6px;padding:7px;border-width:6px}
+  .card{border-radius:6px;padding:4px 4px 9px}
+  .photo{border-radius:4px;padding:3px}
+}
 </style>
 </head>
 <body>
 <div class="pr"><b>PR</b>このページは楽天アフィリエイトを利用しています</div>
 
 <header class="hero" id="hero">
-  <img class="hero-img" src="hero.jpg" alt="" width="1536" height="864">
+  <img class="hero-img" src="shop_night.jpg" alt="夜のテーマパークにあるおみやげ屋さん" width="752" height="1210">
   <div class="hero-copy">
     <p class="eyebrow">Wonder Labo</p>
     <h1 class="htitle"><small>ワンダーラボの</small>おみやげ屋さん</h1>
     <p class="catch">もしもの世界で、見つけたもの。</p>
   </div>
 </header>
+<div class="lights" aria-hidden="true"></div>
 
 <main>
   <nav class="nav" aria-label="カテゴリ"><ul id="navlist"></ul></nav>
@@ -218,11 +287,11 @@ a.stay:hover::after{transform:translateX(4px)}
     </section>
   </div>
 
-  <div class="marquee" aria-hidden="true"><div><span>the wind is rising · a little souvenir from a world of maybe · </span><span>the wind is rising · a little souvenir from a world of maybe · </span></div></div>
 </main>
 
 <footer>
   <div class="wrap">
+    <p class="bye">またのお越しを、お待ちしています。</p>
     <a class="back" href="https://www.instagram.com/wonder.labo.ai/">← インスタに戻る</a>
     <p>【PR】このページのリンクには楽天アフィリエイトのリンクが含まれます。リンク先で購入・予約されると、ワンダーラボに紹介料が入ることがあります。商品写真は楽天市場の各ショップのものです。</p>
     <p>このページはファンによる非公式の紹介ページです。スタジオジブリ、各施設・各メーカーとは関係ありません。</p>
